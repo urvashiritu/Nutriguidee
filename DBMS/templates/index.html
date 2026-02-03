@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food Explorer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(to right, #fceabb, #f8b500);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(5px);
+      padding: 2rem 1rem;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #2d3436;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 25px;
+      padding: 3rem 2rem;
+      flex: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 40px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .food-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #2d3436;
+      margin-bottom: 0.4rem;
+    }
+
+    .serving-size {
+      font-size: 0.9rem;
+      color: #636e72;
+    }
+
+    .nutrients-list {
+      margin-top: 1rem;
+      padding-left: 0;
+      list-style-type: none;
+    }
+
+    .nutrients-list li {
+      font-size: 0.9rem;
+      color: #2d3436;
+      margin-bottom: 0.5rem;
+    }
+
+    .button-container {
+      text-align: center;
+      margin: 2rem 0 3rem;
+    }
+
+    a.button {
+      background: #6c5ce7;
+      color: white;
+      padding: 14px 28px;
+      text-decoration: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(108, 92, 231, 0.3);
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    a.button:hover {
+      background: #5a4bcf;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Food Explorer</h1>
+  </header>
+
+  <div class="container">
+    {% for food in foods %}
+    <div class="card">
+      <!-- Display the food image (from the database or Unsplash fallback) -->
+      <img src="{{ food.image_url or 'https://source.unsplash.com/100x100/?food' }}" alt="{{ food.name }} image">
+      
+      <!-- Display the food name and serving size -->
+      <div class="food-name">{{ food.name }}</div>
+      <div class="serving-size">{{ food.serving_size }}</div>
+      
+      <!-- Display the food's nutrients -->
+      <ul class="nutrients-list">
+        {% for nutrient in food.nutrients %}
+          <li>{{ nutrient.nutrient.name }}: {{ nutrient.amount }} {{ nutrient.nutrient.unit }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="button-container">
+    <a href="/nutrients" class="button">See Nutrient Breakdown</a>
+  </div>
+</body>
+</html>

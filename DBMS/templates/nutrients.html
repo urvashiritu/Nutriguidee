@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nutrient Breakdown</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #f7c2fc, #a0c4ff);
+      color: #333;
+      transition: background 0.3s ease;
+    }
+
+    header {
+      background: #2d87f0;
+      padding: 2.5rem 1rem;
+      text-align: center;
+      color: white;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      border-bottom: 4px solid #fff;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 1.5rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    form {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2rem;
+      animation: fadeIn 1s ease-out;
+    }
+
+    input[type="text"] {
+      padding: 0.8rem;
+      font-size: 1.1rem;
+      border: 2px solid #c4d1e0;
+      border-radius: 8px 0 0 8px;
+      width: 250px;
+      transition: border 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+      border-color: #2d87f0;
+    }
+
+    button {
+      padding: 0.8rem 1.2rem;
+      font-size: 1.1rem;
+      background-color: #2d87f0;
+      color: white;
+      border: none;
+      border-radius: 0 8px 8px 0;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #1d6fa5;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #f9f9f9;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      overflow: hidden;
+      animation: slideIn 0.7s ease-out;
+    }
+
+    th, td {
+      padding: 1.2rem;
+      text-align: left;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    th {
+      background-color: #f0f4f8;
+      color: #2d87f0;
+      font-weight: 600;
+    }
+
+    tr {
+      transition: background-color 0.3s ease;
+    }
+
+    tr:hover {
+      background-color: #f1f9ff;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      th {
+        display: none;
+      }
+
+      tr {
+        margin-bottom: 1rem;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        padding: 1rem;
+      }
+
+      td {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+      }
+
+      td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #2d87f0;
+      }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes slideIn {
+      0% { transform: translateY(20px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Nutrient Content per Food</h1>
+  </header>
+
+  <main>
+    <form method="get" action="/nutrients">
+      <input type="text" name="q" placeholder="Search food..." value="{{ query or '' }}">
+      <button type="submit">Search</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Food</th>
+          <th>Nutrient</th>
+          <th>Amount</th>
+          <th>Unit</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in food_nutrients %}
+        <tr>
+          <td data-label="Food">{{ row.food_name }}</td>
+          <td data-label="Nutrient">{{ row.nutrient_name }}</td>
+          <td data-label="Amount">{{ row.amount }}</td>
+          <td data-label="Unit">{{ row.unit }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </main>
+
+</body>
+</html>
